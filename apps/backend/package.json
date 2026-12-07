@@ -1,0 +1,8 @@
+{
+    "name": "@repo/backend",
+    "version": "1.0.0",
+    "scripts": {
+        "dev": ".venv\\Scripts\\activate.bat && uvicorn app.main:app --reload",
+        "postinstall": "docker build -t apps/backend ."
+    }
+}
