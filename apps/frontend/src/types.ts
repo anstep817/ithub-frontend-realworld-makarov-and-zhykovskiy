@@ -16,9 +16,14 @@ export type UserSearch = {
   username?: string;
 };
 
+
 export type LoginResultData = {
-  data: {
-    access_token: string;
+  user: {
+    username: string;
+    email: string;
+    token: string;
+    bio?: string | null;
+    image?: string | null;
   };
 };
 
