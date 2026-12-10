@@ -14,7 +14,7 @@ const router = createRouter({
   context: {
     accessToken: null,
     username: null,
-    setAccessToken: () => {},
+    setAccessToken: () => { },
   },
 });
 
@@ -44,7 +44,7 @@ const Wrapper = () => {
       apiClient.auth
         .me({ accessToken })
         .then((data) => {
-          setUsername(data.username);
+          setUser(data.user);
         })
         .catch((_: unknown) => {
           setAccessToken(null);

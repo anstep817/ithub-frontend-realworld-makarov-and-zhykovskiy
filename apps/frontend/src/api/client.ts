@@ -1,5 +1,4 @@
 import fetcher from "./fetcher";
-import type { ArcticlesAll, LoginResultData, GetMeResultData } from "#/types";
 import * as types from '@repo/contract'
 
 const allTagsFn = async () => {
@@ -21,7 +20,7 @@ const allArticlesFn = async () => {
 
   return fetcher<types.MultipleArticlesResponse>({
     path: "/articles",
-    headers,
+    headers: {} as const,
     method: "get",
   });
 }
@@ -54,9 +53,9 @@ const getMeFn = async ({
     Object.assign(headers, { Authorization: `Bearer ${accessToken}` });
   }
 
-  return fetcher<GetMeResultData>({
-    path: "/auth/me",
-    headers,
+  return fetcher<types.UserResponse>({
+    path: "/user",
+    headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
     method: "get",
   });
 };
@@ -71,12 +70,9 @@ const loginFn = async ({
   const result = await fetcher<LoginResultData>({
     path: "/auth/login",
     method: "post",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: new URLSearchParams({
-      username,
-      password,
+    headers: {},
+    body: JSON.stringify({
+      user: { email, password }
     }),
   });
 
